@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { fetchJobs, createJob, fetchJobApplications } from '../services/api';
+import { fetchJobs, createJob, fetchJobApplications, API_BASE_URL } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { Briefcase, Users, Award, TrendingUp, PlusCircle, X, Loader2, MapPin, Clock, FileText } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -189,7 +189,7 @@ const Dashboard = () => {
                         <a 
                           href={(() => {
                             const fileName = app.cvPath.split(/[/\\]/).pop();
-                            return `http://localhost:5000/uploads/${fileName}`;
+                            return `${API_BASE_URL}/uploads/${fileName}`;
                           })()} 
                           target="_blank" 
                           rel="noreferrer"

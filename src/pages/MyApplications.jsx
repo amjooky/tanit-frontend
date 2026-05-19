@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { fetchMyApplications } from '../services/api';
+import { fetchMyApplications, API_BASE_URL } from '../services/api';
 import { Link } from 'react-router-dom';
 import { FileText, Clock, CheckCircle, XCircle, AlertCircle, Loader2, Briefcase } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -85,7 +85,7 @@ const MyApplications = () => {
                     </div>
                     {app.cvPath && (
                       <a 
-                        href={`http://localhost:5000/uploads/${app.cvPath.split(/[/\\]/).pop()}`} 
+                        href={`${API_BASE_URL}/uploads/${app.cvPath.split(/[/\\]/).pop()}`} 
                         target="_blank" 
                         rel="noreferrer"
                         className="p-2 hover:bg-white/10 rounded-lg text-slate-400 transition-colors"
