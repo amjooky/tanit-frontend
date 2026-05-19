@@ -1,7 +1,29 @@
 import axios from 'axios';
 
+const sanitizeUrl = (url) => {
+  if (!url) return '';
+  // Remove BOM (Byte Order Mark) and other control/non-printable/whitespace characters
+  let clean = url.replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
+  
+  // Strip any accidental leading characters (like 'N') before http:// or https://
+  const httpIndex = clean.indexOf('http');
+  if (httpIndex !== -1) {
+    clean = clean.substring(httpIndex);
+  }
+  
+  // Fix single-slash typos in protocol (e.g., https:/domain.com -> https://domain.com)
+  clean = clean.replace(/^(https?):\/+(?!\/)/, '$1://');
+  
+  // Remove trailing slashes and /api suffix cleanly
+  clean = clean.replace(/\/+$/, '');
+  clean = clean.replace(/\/api$/, '');
+  clean = clean.replace(/\/+$/, '');
+  
+  return clean;
+};
+
 export const API_BASE_URL = import.meta.env.VITE_API_URL
-  ? import.meta.env.VITE_API_URL.replace(/\/api$/, '')
+  ? sanitizeUrl(import.meta.env.VITE_API_URL)
   : 'http://localhost:5000';
 
 const API = axios.create({
